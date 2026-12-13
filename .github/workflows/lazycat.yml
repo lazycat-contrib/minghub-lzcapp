@@ -10,7 +10,39 @@ concurrency:
   group: minghub-lazycat
   cancel-in-progress: false
 jobs:
+  supersede:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Verify upstream release and image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view -R ca-x/minghub --json tagName -q .tagName)
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          docker buildx imagetools inspect "ghcr.io/ca-x/minghub:${tag#v}" --raw | jq -e 'any(.manifests[]; .platform.os == "linux" and .platform.architecture == "amd64")'
+          echo "CANDIDATE=${tag#v}" >> "$GITHUB_ENV"
+      - name: Withdraw only an older pending MingHub review
+        env:
+          LZC_API_TOKEN: ${{ secrets.LZC_API_TOKEN }}
+        run: |
+          set -eu
+          api=https://appstore.api.lazycat.cloud/sdk/v3/developer
+          waiting="$api/app/community.lazycat.app.minghub/review/waiting"
+          auth="X-API-Token: ${LZC_API_TOKEN:?}"
+          status=$(curl -sS --max-time 30 -H "$auth" -o pending.json -w '%{http_code}' "$waiting")
+          if [[ $status == 404 ]]; then exit 0; fi
+          [[ $status == 200 ]] || exit 1
+          version=$(jq -er 'select(.errorCode == 0) | .data.version.name | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' pending.json)
+          if ! jq -en --arg old "$version" --arg new "$CANDIDATE" 'def parts: split(".") | map(tonumber); ($old | parts) < ($new | parts)' >/dev/null; then exit 0; fi
+          id=$(jq -er '.data.id | tostring | select(test("^[1-9][0-9]*$"))' pending.json)
+          echo "Replacing MingHub $version review #$id with $CANDIDATE"
+          curl -fsS --max-time 30 -H "$auth" -X POST "$api/review/$id/cancel" | jq -e '.errorCode == 0'
+          status=$(curl -sS --max-time 30 -H "$auth" -o /dev/null -w '%{http_code}' "$waiting")
+          [[ $status == 404 ]]
   lazycat:
+    needs: supersede
     uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
     with:
       operation: auto
