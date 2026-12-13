@@ -39,7 +39,7 @@ stores:
   official:
     enabled: true
     create_if_missing: true
-    continue_if_newer_version: false
+    continue_if_newer_version: true
     skip_if_version_exists: true
     changelog_locales: [zh, en]
     application:
