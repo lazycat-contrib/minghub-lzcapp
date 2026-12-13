@@ -33,7 +33,7 @@ release:
 stores:
   private:
     enabled: true
-    name: MingHub
+    name: 鸣枢
     summary: 自建 EasyTier 配置服务与私有中继，管理设备、子网和出口节点。
     skip_if_version_exists: true
   official:
@@ -44,7 +44,7 @@ stores:
     changelog_locales: [zh, en]
     application:
       language: zh
-      name: MingHub
+      name: 鸣枢
       brief: 在微服上管理 EasyTier 设备与私有中继，远程访问家里的局域网。
       description: |
         在微服上新建网络，把配置地址填进官方 EasyTier 客户端，核对机器 ID 后批准设备。你可以给 NAS 分配固定 IP，让家中的设备宣告局域网，在外出时从笔记本访问家中服务。
