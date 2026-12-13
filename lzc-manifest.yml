@@ -68,5 +68,6 @@ services:
       - "MINGHUB_HOST={{ .U.relay_host | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
 usage: |
   第一次使用 admin 和部署密码登录。懒猫会按微服用户保存成功登录的账号信息，供下次自动填充。请勿共用微服账号。
-  新建网络后，在 EasyTier 官方客户端的配置服务器栏粘贴接入地址，然后在网页批准设备。
-  确认微服已开放 TCP 22020，内置中继还需要 TCP 和 UDP 11010 至 11013。公网使用时请在路由器做同端口映射。
+  新建网络时保留内置中继。用「局域网端口转发工具」从微服物理网卡转发至 MingHub，再将路由器公网端口转到微服同名端口。
+  配置服务用 TCP 22020，首个中继用 TCP 和 UDP 11010，其他网络按「中继监控」添加至 11013。不要开放管理端口 8080。
+  将「接入设备」里的地址粘贴到官方 EasyTier 客户端的配置服务器栏，然后在网页批准设备。详见 https://github.com/lazycat-contrib/minghub-lzcapp

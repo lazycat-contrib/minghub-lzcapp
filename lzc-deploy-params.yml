@@ -5,5 +5,5 @@ params:
     description: 首次启动使用 admin 登录。请设置 12 至 256 字节的强密码，建议用密码管理器生成 24 位随机字符。改密码请在应用内操作。
   - id: relay_host
     type: string
-    name: 客户端可达的域名或 IPv4
-    description: 例如 192.168.1.20 或 et.example.org，不带协议和端口。跨公网接入需另行映射 TCP 22020 和中继端口。
+    name: 中继的公网 IPv4 或域名
+    description: 动态公网 IP 建议填写 DDNS 域名，不带协议和端口。仅在内网使用可填微服局域网 IPv4。需另行转发 TCP 22020 与中继的 TCP、UDP 端口。
