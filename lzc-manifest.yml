@@ -65,6 +65,7 @@ services:
     binds:
       - /lzcapp/var:/data
     environment:
+      - "MINGHUB_PUBLIC_URL=https://{{ .S.AppDomain }}"
       - "MINGHUB_ADMIN_PASSWORD={{ .U.admin_secret | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
       - "MINGHUB_HOST={{ .U.relay_host | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
 usage: |
