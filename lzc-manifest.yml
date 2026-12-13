@@ -1,0 +1,72 @@
+application:
+  subdomain: minghub
+  multi_instance: false
+  background_task: true
+  upstreams:
+    - location: /
+      backend: http://minghub:8080/
+  ingress:
+    - protocol: tcp
+      port: 22020
+      publish_port: "22020"
+      service: minghub
+      description: EasyTier configuration and heartbeat
+    - protocol: tcp
+      publish_port: "11010-11013"
+      service: minghub
+      description: EasyTier private relay TCP
+    - protocol: udp
+      publish_port: "11010-11013"
+      service: minghub
+      description: EasyTier private relay UDP
+  injects:
+    - id: minghub-login
+      on: request
+      auth_required: true
+      when: ["/api/login", "/api/password"]
+      do: |
+        if (!ctx.safe_uid || ctx.request.method !== "POST") return;
+        const input = ctx.body.getJSON();
+        if (ctx.request.path === "/api/login") {
+          ctx.flow.set("account", input.name);
+          ctx.flow.set("secret", input.password);
+        } else if (input.current === ctx.persist.get("minghub.password")) {
+          ctx.flow.set("secret", input.replacement);
+        }
+    - id: minghub-remember
+      on: response
+      auth_required: true
+      when: ["/api/login", "/api/password"]
+      do: |
+        if (!ctx.safe_uid || ctx.status !== 200) return;
+        const account = ctx.flow.get("account");
+        const secret = ctx.flow.get("secret");
+        if (account) ctx.persist.set("minghub.account", account);
+        if (secret) ctx.persist.set("minghub.password", secret);
+    - id: minghub-autofill
+      on: browser
+      auth_required: true
+      when: ["/"]
+      do:
+        - src: builtin://simple-inject-password
+          params:
+            user:
+              $persist: minghub.account
+            password:
+              $persist: minghub.password
+            userSelector: 'main.login input[name="name"]'
+            passwordSelector: 'main.login input[name="password"]'
+            autoSubmit: false
+services:
+  minghub:
+    image: ghcr.io/ca-x/minghub:0.1.0
+    run_as: "65532:65532"
+    binds:
+      - /lzcapp/var:/data
+    environment:
+      - "MINGHUB_ADMIN_PASSWORD={{ .U.admin_secret | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
+      - "MINGHUB_HOST={{ .U.relay_host | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
+usage: |
+  第一次使用 admin 和部署密码登录。懒猫会按微服用户保存成功登录的账号信息，供下次自动填充。请勿共用微服账号。
+  新建网络后，在 EasyTier 官方客户端的配置服务器栏粘贴接入地址，然后在网页批准设备。
+  确认微服已开放 TCP 22020，内置中继还需要 TCP 和 UDP 11010 至 11013。公网使用时请在路由器做同端口映射。

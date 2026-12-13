@@ -1,0 +1,18 @@
+package: community.lazycat.app.minghub
+version: 0.1.0
+name: MingHub
+description: 在微服上管理 EasyTier 设备、共享局域网、设置出口节点和运行私有中继。
+min_os_version: 1.6.3
+homepage: https://github.com/ca-x/minghub
+author: ca-x
+license: GPL-3.0
+permissions:
+  required:
+    - net.internet
+locales:
+  zh:
+    name: MingHub
+    description: 在微服上管理 EasyTier 设备、共享局域网、设置出口节点和运行私有中继。
+  en:
+    name: MingHub
+    description: Manage EasyTier devices, advertise LAN routes, select exit nodes and run private relays on LazyCat.
