@@ -1,0 +1,41 @@
+version: 1
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/minghub.lpk
+  target_arch: amd64
+update:
+  strategy: publish
+  allow_downgrade: false
+  version_source:
+    type: image
+    image: minghub
+images:
+  - id: minghub
+    target: service
+    service: minghub
+    source: ghcr.io/ca-x/minghub
+    channel: custom
+    sort: semver
+    tag_regex: '^(?P<version>[0-9]+[.][0-9]+[.][0-9]+)$'
+    version_regex: '^(?P<version>[0-9]+[.][0-9]+[.][0-9]+)$'
+    version_template: '{version}'
+    delivery:
+      mode: mirror
+      require_digest_match: true
+build:
+  run_buildscript: false
+release:
+  github_repository: ca-x/minghub
+  use_github_release_notes: true
+  store_changelog_format: plain
+  changelog_template: '{{if .ReleaseNotes}}{{.ReleaseNotes}}{{else}}MingHub {{.Version}}{{end}}'
+stores:
+  private:
+    enabled: true
+    name: 鸣枢
+    summary: 自建 EasyTier 配置服务与私有中继，管理设备、子网和出口节点。
+    skip_if_version_exists: true
+  official:
+    enabled: false

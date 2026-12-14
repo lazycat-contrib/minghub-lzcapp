@@ -1,12 +1,6 @@
 # MingHub 懒猫微服版
 
-[使用说明](https://github.com/ca-x/minghub) · [历史安装包](https://github.com/lazycat-contrib/minghub-lzcapp/releases/latest)
-
-从 0.3.5 之后的版本起，MingHub 改用上游 Docker 镜像 `ghcr.io/ca-x/minghub` 分发新版。本仓库停止自动打包 LPK 和发布到懒猫商店。部署新版请参考[上游 Docker Compose 配置](https://github.com/ca-x/minghub/blob/main/compose.yaml)。
-
-## 已安装的懒猫应用
-
-现有应用的数据保存在 `/lzcapp/var`，迁移前请先备份。以下说明适用于已安装的懒猫版本。
+[使用说明](https://github.com/ca-x/minghub) · [下载安装包](https://github.com/lazycat-contrib/minghub-lzcapp/releases/latest)
 
 在微服上安装后，用 `admin` 和安装时设置的密码登录。每位微服用户首次登录成功后，懒猫会按用户保存登录信息，下次打开自动填充。请使用独立的微服账号。MingHub 支持添加只读成员和运维成员。
 
@@ -51,3 +45,5 @@ MingHub 自带中继，不需要另装 EasyTier 服务端或 VPS，也不需要�
 点「接入设备」，将完整的 `tcp://你的域名:22020/dek_…` 地址粘贴到官方 EasyTier 客户端的「配置服务器」，不要把中继端口当作配置端口。让一台设备使用手机热点，另一台接家中网络，核对机器 ID 后批准两台设备。临时启用「仅中继」，用虚拟 IP 访问另一台设备的服务，查看「中继监控」里的对端数和收发字节是否增长。测完可关闭「仅中继」恢复直连优先。
 
 ![网络拓扑](screenshots/desktop-topology.png)
+
+从 0.3.5 之后的版本起，本仓库跟踪 `ghcr.io/ca-x/minghub` 的正式版本，通过镜像加速源交付并校验镜像摘要。LPK 继续发布到 GitHub Releases 和喵喵商店，停止向懒猫官方商店提交新版。数据保存到 `/lzcapp/var`。升级前请备份。
