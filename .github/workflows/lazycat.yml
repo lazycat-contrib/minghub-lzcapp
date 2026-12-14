@@ -14,9 +14,11 @@ jobs:
     uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
     with:
       operation: auto
+      cnb-repo-slug: dot-me/lazycat-community
       config: .github/lazycat-action.yml
       versioned-release-asset: true
       toolchains: none
     secrets:
+      CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
       APPSTORE_URL: ${{ secrets.APPSTORE_URL }}
       APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}

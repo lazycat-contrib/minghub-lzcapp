@@ -22,8 +22,8 @@ images:
     version_regex: '^(?P<version>[0-9]+[.][0-9]+[.][0-9]+)$'
     version_template: '{version}'
     delivery:
-      mode: mirror
-      require_digest_match: true
+      mode: cnb
+      cnb_image: minghub
 build:
   run_buildscript: false
 release:
