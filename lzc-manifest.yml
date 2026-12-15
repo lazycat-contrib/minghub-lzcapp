@@ -63,8 +63,8 @@ application:
             autoSubmit: false
 services:
   minghub:
-    # upstream: ghcr.io/ca-x/minghub:0.3.12
-    image: docker.cnb.cool/dot-me/lazycat-community/minghub:0.3.12@sha256:f2a4d3916f0f1978d834f800869fa9ffb52eb63948f407a8df32448722a78c7d
+    # upstream: ghcr.io/ca-x/minghub:0.3.16
+    image: docker.cnb.cool/dot-me/lazycat-community/minghub:0.3.16@sha256:6f79f9fbec7e9833803c90cf697d59815bdba9df7f12cbb78a5761f41429d5e7
     run_as: "65532:65532"
     binds:
       - /lzcapp/var:/data
