@@ -3,3 +3,9 @@ deploy_params: lzc-deploy-params.yml
 icon: icon.png
 contentdir: content
 pkgout: dist
+# Linux CAP_NET_RAW for the optional built-in FakeTCP relay.
+compose_override:
+  services:
+    minghub:
+      cap_add:
+        - NET_RAW

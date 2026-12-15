@@ -3,6 +3,15 @@ on:
   schedule:
     - cron: '23 5 * * *'
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'LPK version for a packaging-only release (leave empty to track upstream)'
+        required: false
+        type: string
+      changelog:
+        description: 'Release notes for a packaging-only release'
+        required: false
+        type: string
 permissions:
   contents: write
   pull-requests: write
@@ -14,6 +23,8 @@ jobs:
     uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
     with:
       operation: auto
+      version: ${{ inputs.version }}
+      changelog: ${{ inputs.changelog }}
       cnb-repo-slug: dot-me/lazycat-community
       config: .github/lazycat-action.yml
       versioned-release-asset: true
