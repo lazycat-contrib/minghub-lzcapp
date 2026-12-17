@@ -6,6 +6,8 @@ project:
   output: dist/minghub.lpk
   target_arch: amd64
 update:
+  # Keep package.yml aligned with the MingHub source license at package.yml.homepage.
+  sync_license: true
   strategy: publish
   allow_downgrade: false
   version_source:
