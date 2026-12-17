@@ -52,4 +52,4 @@ MingHub 自带中继，不需要另装 EasyTier 服务端或 VPS，也不需要�
 
 ![网络拓扑](screenshots/desktop-topology.png)
 
-本仓库跟踪 `ghcr.io/ca-x/minghub` 的正式版本，将 linux/amd64 镜像复制到 `docker.cnb.cool/dot-me/lazycat-community/minghub`，校验摘要后将固定 digest 的引用写入 Manifest。LPK 继续发布到 GitHub Releases 和喵喵商店，停止向懒猫官方商店提交新版。数据保存到 `/lzcapp/var`。升级前请备份。
+本仓库跟踪 `ghcr.io/ca-x/minghub` 的正式版本，将 linux/amd64 镜像复制到懒猫镜像仓库。LPK 发布到本仓库的 GitHub Releases 和喵喵商店，并提交懒猫官方商店审核。数据保存到 `/lzcapp/var`。升级前请备份。

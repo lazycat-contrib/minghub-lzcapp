@@ -1,4 +1,4 @@
-name: Publish MingHub to 喵喵商店
+name: Publish MingHub to LazyCat stores
 on:
   schedule:
     - cron: '23 5 * * *'
@@ -25,11 +25,10 @@ jobs:
       operation: auto
       version: ${{ inputs.version }}
       changelog: ${{ inputs.changelog }}
-      cnb-repo-slug: dot-me/lazycat-community
       config: .github/lazycat-action.yml
       versioned-release-asset: true
       toolchains: none
     secrets:
-      CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+      LZC_API_TOKEN: ${{ secrets.LZC_API_TOKEN }}
       APPSTORE_URL: ${{ secrets.APPSTORE_URL }}
       APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
