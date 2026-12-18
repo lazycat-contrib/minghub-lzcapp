@@ -1,5 +1,5 @@
 package: community.lazycat.app.minghub
-version: 0.3.38
+version: 0.3.39
 name: 鸣枢
 description: 在微服上管理 EasyTier 设备、共享局域网、设置出口节点和运行私有中继。
 min_os_version: 1.6.3

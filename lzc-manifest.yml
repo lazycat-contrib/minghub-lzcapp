@@ -114,8 +114,8 @@ application:
             autoSubmit: false
 services:
   minghub:
-    # upstream: ghcr.io/ca-x/minghub:0.3.38
-    image: registry.lazycat.cloud/czyt/ca-x/minghub:b4e26b6fd078e38a
+    # upstream: ghcr.io/ca-x/minghub:0.3.39
+    image: registry.lazycat.cloud/czyt/ca-x/minghub:0b41f5d6fe5d2c0f
     run_as: "65532:65532"
     binds:
       - /lzcapp/var:/data
