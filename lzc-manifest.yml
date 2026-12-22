@@ -22,6 +22,11 @@ application:
       service: minghub
       description: EasyTier private relay UDP
     - protocol: udp
+      port: 11019
+      publish_port: "11019"
+      service: minghub
+      description: Optional Ming iroh relay
+    - protocol: udp
       publish_port: "51820-51823"
       service: minghub
       description: Optional WireGuard portals
@@ -132,6 +137,7 @@ usage: |
   第一次使用 admin 和部署密码登录。懒猫会按微服用户保存成功登录的账号信息，供下次自动填充。请勿共用微服账号。
   新建网络时保留内置中继。用「局域网端口转发工具」从微服物理网卡转发至 MingHub，再将路由器公网端口转到微服同名端口。
   在「局域网端口转发工具」中启用三项：TCP 22020（配置与心跳）、TCP 11010 和 UDP 11010（共享中继）。只转发 22020 不能中继。独立中继按实际端口添加 TCP 和 UDP，预留至 11013。启用 WireGuard 的网络另转发对应 UDP 端口（51820–51823）。不要开放管理端口 8080。
+  可选 Ming / iroh：直连或自动模式可另外转发 UDP 11019。仅中继模式无需开放此端口。
   可选插件：设置向导中的「插件管理账号」留空即可，默认由鸣枢系统管理员管理。Tailscale 直连按需只转发设置中选定的一个 UDP 端口（41641–41644，默认 41641），修改后重连。WOL 由所选鸣台在当地局域网发送，不要转发 7 或 9。
   在「中继监控」点「自检」，逐项核对启用的协议。FakeTCP 需要 CAP_NET_RAW 和独立 TCP 端口。自检通过后，再用手机热点验证公网接入。使用 Cloudflare 时请选择「仅 DNS」。
   将「接入设备」里的地址粘贴到官方 EasyTier 客户端的配置服务器栏，EasyTier Pro 请分别复制服务器地址和 Token。启动客户端后在网页批准设备。详见 https://github.com/lazycat-contrib/minghub-lzcapp
