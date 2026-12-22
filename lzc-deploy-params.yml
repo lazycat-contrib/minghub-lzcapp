@@ -7,3 +7,9 @@ params:
     type: string
     name: 中继的公网 IPv4 或域名
     description: 填公网 IPv4 或直连域名，不带协议和端口。动态地址可用 DDNS，仅在内网使用可填微服局域网 IPv4。安装后在「局域网端口转发工具」中同时开启 TCP 22020、TCP 11010 和 UDP 11010，实际中继端口以「中继监控」为准。
+  - id: plugin_owner
+    type: string
+    name: 插件管理账号
+    description: 留空即可，系统管理员改名后仍可管理插件。如需限定账号，请填鸣枢系统管理员的登录名，不是昵称或微服账号。
+    optional: true
+    default_value: ""
